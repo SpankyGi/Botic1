@@ -34,6 +34,11 @@ RewriteRule ^restaurant/?$ /ca/restaurant/ [R=301,L]
 RewriteRule ^menus/?$ /ca/menus/ [R=301,L]
 RewriteRule ^horari/?$ /ca/reserves/ [R=301,L]
 
+# Restoo gift vouchers still link to these historic menu URLs.
+RewriteRule ^en/our-menus/?$ /en/menus/ [R=301,L]
+RewriteRule ^nuestros-menus/?$ /es/menus/ [R=301,L]
+RewriteRule ^fr/nos-menus/?$ /fr/menus/ [R=301,L]
+
 # Additional URLs discovered in the production sitemap and language navigation.
 RewriteRule ^taula-del-xef/?$ /ca/taula-del-xef/ [R=301,L]
 RewriteRule ^videos/?$ /ca/videos/ [R=301,L]
