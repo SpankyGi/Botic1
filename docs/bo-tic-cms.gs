@@ -47,7 +47,7 @@ var C = {
 };
 
 // Pestanyes que disparen actualització de versió quan s'editen
-var PESTANYES_VIGILADES = [PESTANYES.MENUS, PESTANYES.SECCIONS, PESTANYES.GRUPS, PESTANYES.PLATS, 'avisos'];
+var PESTANYES_VIGILADES = [PESTANYES.MENUS, PESTANYES.SECCIONS, PESTANYES.GRUPS, PESTANYES.PLATS, 'avisos', 'carta', 'categories_carta', 'plats_carta'];
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MENÚ PERSONALITZAT
@@ -851,6 +851,7 @@ function construir_json_menus_() {
     sections: seccionsOut,
     groups:   grupsOut,
     dishes:   platsOut,
+    carta: typeof publicCarta_ === 'function' ? publicCarta_(SpreadsheetApp.getActiveSpreadsheet()) : null,
     notices: typeof adminReadNotices_ === 'function' ? adminReadNotices_() : []
   };
 }

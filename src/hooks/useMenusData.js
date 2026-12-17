@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { useLang } from '../i18n/LangContext'
 import { getCachedMenus, setCachedMenus } from '../services/menusCache'
 import { loadConfig } from '../services/config'
+import cartaSeed from '../data/carta.json'
 import fallback from '../data/generated/menus.json'
 
 
@@ -68,7 +69,7 @@ export function normalizeMenus(data, lang) {
   if (!data?.menus) return []
   const { menus = [], sections = [], groups = [], dishes = [] } = data
 
-  return menus
+  const result = menus
     .filter(m => _ok(m.active))
     .sort(_sort)
     .map(menu => {
@@ -99,6 +100,25 @@ export function normalizeMenus(data, lang) {
 
       return { id: menu.id, title: _name(menu, lang), price: menu.price || '', sections: resolvedSections }
     })
+
+  const source = data.carta
+  const config = source?.carta?.[0]
+  if (!config || !_ok(config.actiu)) return result
+  const local = (r, key) => r[`${key}_${lang}`] || r[`${key}_ca`] || ''
+  const ordered = rows => rows.filter(r => _ok(r.actiu)).sort((a,b) => a.ordre - b.ordre)
+  const categories = ordered(source.categories_carta).map(c => ({
+    id: c.id, title: local(c, 'nom'),
+    items: ordered(source.plats_carta.filter(p => p.categoria === c.id)).map(p => ({
+      id: p.id, name: local(p, 'nom'), description: local(p, 'descripcio'),
+    })),
+  })).filter(c => c.items.length)
+  const showPrice = _ok(config.mostrar_preu) && config.preu > 0
+  if (categories.length) result.splice(Math.max(0, config.ordre - 1), 0, {
+    id: 'carta', title: local(config, 'nom'), position: local(config, 'subtitol'),
+    price: showPrice ? Number(config.preu).toLocaleString(lang) + ' €' : '',
+    note: showPrice ? local(config, 'nota') : '', sections: categories,
+  })
+  return result
 }
 
 // ─── Hook ─────────────────────────────────────────────────────────────────────
@@ -106,7 +126,7 @@ export function normalizeMenus(data, lang) {
 export function useMenusData() {
   const lang = useLang()
 
-  const [rawData, setRawData] = useState(fallback)
+  const [rawData, setRawData] = useState(() => ({ ...fallback, carta: cartaSeed }))
 
   useEffect(() => {
     const cached = getCachedMenus()

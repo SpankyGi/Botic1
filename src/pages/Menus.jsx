@@ -1,4 +1,5 @@
 import './MenuAccordion.css'
+import Carta from '../components/Carta'
 import BrandDot from '../components/BrandDot'
 import { useState, useId, useRef, useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -328,10 +329,11 @@ function InfoSection({ t }) {
 }
 
 /* ── FaqSection ────────────────────────────────────────────── */
-function FaqSection({ t }) {
+function FaqSection({ t, carta }) {
   const [openIdx, setOpenIdx] = useState(null)
 
   const FAQS = [
+    ...(carta?.price && carta.note ? [{ q: t('menus.cartaQuestion'), a: carta.price + ' ' + t('menus.approx') + ' · ' + carta.note }] : []),
     { q: t('menus.faqQ1'), a: t('menus.faqA1') },
     { q: t('menus.faqQ2'), a: t('menus.faqA2') },
     { q: t('menus.faqQ3'), a: t('menus.faqA3') },
@@ -439,15 +441,14 @@ function MenuCourseList({ sections, menuId }) {
   )
 }
 
-function DesktopMenuSelector({ menus, t }) {
-  const [activeId, setActiveId] = useState('degustacio')
+function DesktopMenuSelector({ menus, t, activeId, select }) {
   const contentRef = useRef(null)
   const selectorRef = useRef(null)
 
   const active = menus.find(m => m.id === activeId) ?? menus[0]
 
   const selectMenu = (id) => {
-    setActiveId(id)
+    select(id)
     // Wait for the selected panel to render before measuring its position.
     requestAnimationFrame(() => {
       const content = contentRef.current
@@ -479,7 +480,7 @@ function DesktopMenuSelector({ menus, t }) {
       <section className="mnu-food-menus mnu-desktop-menus" aria-label={t('menus.selectorAria')}>
         {/* ── Selector de menús ── */}
         <div className="mnu-selector-wrap" ref={selectorRef}>
-          <div className="mnu-selector" role="tablist">
+          <div className="mnu-selector" style={{gridTemplateColumns: `repeat(${menus.length}, minmax(0,1fr))`}} role="tablist">
             {menus.map((m, index) => (
             <button
               key={m.id}
@@ -511,7 +512,7 @@ function DesktopMenuSelector({ menus, t }) {
           id={`desktop-menu-panel-${active.id}`}
           role="tabpanel"
           aria-labelledby={`desktop-menu-selector-${active.id}`}
-          key={activeId}
+          key={active.id}
         >
           <div className="container-max mnu-content">
             {active.note && (
@@ -521,8 +522,9 @@ function DesktopMenuSelector({ menus, t }) {
               </p>
             )}
 
-            <MenuCourseList sections={active.sections} menuId={`desktop-${activeId}`} />
-            <p className="mnu-season-note" role="note">{t('menus.seasonNote')}</p>
+            {/* Courses and à la carte dishes have different structures. */}
+            {active.id === 'carta' ? <Carta menu={active} /> : <MenuCourseList sections={active.sections} menuId={`desktop-${active.id}`} />}
+            {active.id !== 'carta' && <p className="mnu-season-note" role="note">{t('menus.seasonNote')}</p>}
           </div>
         </section>
       </section>
@@ -533,7 +535,6 @@ function DesktopMenuSelector({ menus, t }) {
 export default function Menus() {
   const { t }   = useTranslation()
   const routes  = useLangRoutes()
-  const lang    = useLang()
   const [activeId, setActiveId] = useState(null)
   const selectorRef = useRef(null)
 
@@ -542,6 +543,7 @@ export default function Menus() {
   // Merge API data with i18n metadata (titles, notes stay in i18n)
   const menus = useMemo(() =>
     cmsMenus.map(raw => {
+      if (raw.id === 'carta') return { ...raw, price: raw.price && <>{raw.price} <small>{t('menus.approx')}</small></> }
       const meta = MENU_META.find(m => m.id === raw.id)
       if (!meta) return null
       const { id, titleKey, positionKey, noteKey, fallbackPrice } = meta
@@ -556,8 +558,33 @@ export default function Menus() {
     }).filter(Boolean),
   [cmsMenus, t])
 
+  const select = id => {
+    setActiveId(id)
+    window.history.replaceState(window.history.state, '', location.pathname + location.search + (id ? '#' + id : ''))
+  }
+  const ids = menus.map(m => m.id).join(',')
+  useEffect(() => {
+    let frame
+    const sync = () => {
+      const id = location.hash.slice(1)
+      if (!ids.split(',').includes(id)) { setActiveId(null); return }
+      setActiveId(id)
+      frame = requestAnimationFrame(() => {
+        const desktop = window.matchMedia('(min-width:1025px)').matches
+        const target = document.getElementById((desktop ? 'desktop-' : '') + 'menu-selector-' + id)
+        if (!target) return
+        if (!desktop) return target.scrollIntoView({block:'start'})
+        const bar = target.closest('.mnu-selector-wrap')
+        window.scrollBy(0, bar.getBoundingClientRect().top - (parseFloat(getComputedStyle(bar).top) || 0))
+      })
+    }
+    sync()
+    window.addEventListener('hashchange', sync)
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('hashchange', sync) }
+  }, [ids])
+
   const selectMenu = (id) => {
-    setActiveId(current => current === id ? null : id)
+    select(activeId === id ? null : id)
     requestAnimationFrame(() => {
       document.getElementById(`menu-selector-${id}`)?.scrollIntoView({
         block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -566,7 +593,7 @@ export default function Menus() {
   }
   const returnToMenus = () => {
     const previous = activeId
-    setActiveId(null)
+    select(null)
     requestAnimationFrame(() => {
       document.getElementById(`menu-selector-${previous}`)?.focus({ preventScroll: true })
       selectorRef.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
@@ -584,7 +611,7 @@ export default function Menus() {
 
       <MenusHero t={t} />
 
-      <DesktopMenuSelector menus={menus} t={t} />
+      <DesktopMenuSelector menus={menus} t={t} activeId={activeId} select={select} />
 
       <section className="mnu-food-menus mnu-accordion" aria-label={t('menus.selectorAria')} ref={selectorRef}>
         <div className="container-max">
@@ -598,14 +625,14 @@ export default function Menus() {
                   <span className="mnu-accordion-dot" aria-hidden="true"><BrandDot /></span>
                   <span className="mnu-accordion-name">{m.title}<span className="mnu-accordion-position">{m.position}</span></span>
                   <span className="mnu-accordion-price">{m.price}</span>
-                  <span className="mnu-accordion-action">{t(isOpen ? 'menus.closeMenu' : 'menus.viewMenu')}<span aria-hidden="true">{isOpen ? '−' : '+'}</span></span>
+                  <span className="mnu-accordion-action">{t(m.id === 'carta' ? (isOpen ? 'menus.closeCarta' : 'menus.viewCarta') : (isOpen ? 'menus.closeMenu' : 'menus.viewMenu'))}<span aria-hidden="true">{isOpen ? '−' : '+'}</span></span>
                 </button>
               </h2>
               <div id={`menu-panel-${m.id}`} role="region" aria-labelledby={`menu-selector-${m.id}`} hidden={!isOpen}>
                 <div className="mnu-accordion-panel">
                   {m.note && <p className="mnu-note" role="note">{m.note}</p>}
-                  <MenuCourseList sections={m.sections} menuId={m.id} />
-                  <p className="mnu-season-note" role="note">{t('menus.seasonNote')}</p>
+                  {m.id === 'carta' ? <Carta menu={m} includeSchema /> : <MenuCourseList sections={m.sections} menuId={m.id} />}
+                  {m.id !== 'carta' && <p className="mnu-season-note" role="note">{t('menus.seasonNote')}</p>}
                   <button type="button" className="mnu-accordion-return" onClick={returnToMenus}>↑ {t('menus.otherMenus')}</button>
                 </div>
               </div>
@@ -618,7 +645,7 @@ export default function Menus() {
       <div className="mnu-wine-stage" id="wine-list">
         <WineSection t={t} />
       </div>
-      <FaqSection  t={t} />
+      <FaqSection t={t} carta={cmsMenus.find(m => m.id === 'carta')} />
 
       <ClosingCTA
         id="menus-closing-cta"

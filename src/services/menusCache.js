@@ -1,4 +1,4 @@
-const CACHE_KEY    = 'botic_menus_v2'
+const CACHE_KEY    = 'botic_menus_v3'
 const CACHE_TTL_MS = 10 * 60 * 1000  // 10 minutes
 
 export function getCachedMenus() {

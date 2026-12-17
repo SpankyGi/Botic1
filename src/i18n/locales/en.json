@@ -13,7 +13,7 @@
       "home": { "label": "Home", "desc": "The Bo.TiC homepage." },
       "restaurant": { "label": "Restaurant", "desc": "The space. The kitchen. The territory." },
       "gastronomia": { "label": "Gastronomy", "desc": "Product, technique and memory." },
-      "menus": { "label": "Menus", "desc": "The complete experience at the table." },
+      "menus": { "label": "À la carte & menus", "desc": "The complete experience at the table." },
       "experiencia": { "label": "Experience", "desc": "Albert and Cristina. The project." },
       "reserves": { "label": "Reservations & opening hours", "desc": "Reserve your table and consult opening hours." },
       "horaris": { "label": "Hours", "desc": "Check our availability." }
@@ -30,7 +30,7 @@
     "exploreTitle": "Explore",
     "restaurant": "Restaurant",
     "gastronomia": "Gastronomy",
-    "menus": "Menus",
+    "menus": "À la carte & menus",
     "experiencia": "Experience",
     "gallery": "Gallery",
     "team": "Team",
@@ -91,8 +91,8 @@
       "description": "Bo.TiC's cuisine works with local Empordà produce, refined technique and gastronomic memory. Michelin restaurant in Corçà, Girona."
     },
     "menus": {
-      "title": "Menus · Bo.TiC · Tasting, Chef and Essence",
-      "description": "Discover Bo.TiC's menus: Tasting Menu, Chef's Menu and Essence Menu. Three gastronomic proposals at the Michelin restaurant in Corçà."
+      "title": "À la carte and tasting menus in Corçà, Empordà · Bo.TiC",
+      "description": "Discover Bo·TiC’s seasonal cuisine in Corçà with the Tasting, Chef’s and Essence menus, or choose your favourite dishes à la carte."
     },
     "experiencia": {
       "title": "The Experience · Bo.TiC · Tasting Menu Empordà",
@@ -135,7 +135,7 @@
     "seasonAria": "Selection of seasonal dishes",
     "seasonEyebrow": "Seasonal cuisine",
     "seasonHeading": "The product, in its moment",
-    "seasonLink": "Explore the menus",
+    "seasonLink": "Explore à la carte and tasting menus",
     "seasonControlsAria": "Index of seasonal creations",
     "seasonItems": [
       "Tomato salad", "El llaminer", "Tuna", "Grouper", "Veal tendons",
@@ -231,7 +231,7 @@
     "finalEyebrow": "Reservation",
     "finalHeading": "A table, a rhythm, a complete experience",
     "finalBody": "We recommend booking in advance.",
-    "finalBtnMenus": "View menus"
+    "finalBtnMenus": "Explore à la carte and tasting menus"
   },
   "gastronomia": {
     "heroImgAlt": "Dish from Bo.TiC's tasting menu",
@@ -270,15 +270,19 @@
     "ctaSecondary": "The experience"
   },
   "menus": {
-    "accordionIntro": "Choose your menu. Open it to discover the dishes.",
+    "approx": "approx.",
+    "viewCarta": "View à la carte",
+    "closeCarta": "Close à la carte",
+    "cartaQuestion": "How much does dining à la carte cost?",
+    "accordionIntro": "Open a menu to explore the dishes.",
     "viewMenu": "View menu",
     "closeMenu": "Close menu",
-    "otherMenus": "View the other menus",
-    "heroAria": "Bo.TiC menus",
-    "heroLabel": "BO·TIC MENUS",
-    "heroTitle": "Three ways to experience Bo·TiC.",
-    "heroSub": "Tasting menus in Corçà, at the heart of Empordà. Three culinary journeys shaped by seasonal produce and a personal creative vision.",
-    "selectorAria": "Select a menu",
+    "otherMenus": "View other menus",
+    "heroAria": "À la carte & menus · Bo·TiC",
+    "heroLabel": "À LA CARTE & MENUS BO·TIC",
+    "heroTitle": "Our cuisine.",
+    "heroSub": "Discover Bo·TiC’s seasonal cuisine in Corçà with the Tasting, Chef’s and Essence menus, or choose your favourite dishes à la carte.",
+    "selectorAria": "À la carte & menus",
     "degustacioTitle": "Tasting Menu",
     "degustacioPosition": "The complete journey",
     "chefTitle": "Chef's Menu",
@@ -427,10 +431,10 @@
     "restaurantHours": "We are open from 12:45 pm to 4:45 pm and from 7:45 pm to 11:45 pm.",
     "restaurantParking": "Yes, there is a parking area less than a two-minute walk from the restaurant. It is not a private Bo.TiC car park.",
     "restaurantParkingLink": "View parking areas",
-    "menusTitle": "Menus",
+    "menusTitle": "À la carte & menus",
     "menusAllergies": "Please tell us about any food allergy or intolerance before booking so that we can assess possible adaptations. We cannot guarantee the complete absence of allergen traces or cross-contact. If you have a severe allergy or an intolerance that requires avoiding even small traces, please contact the restaurant directly before booking so that we can assess whether we can offer a suitable menu.",
     "menusFullTable": "Menus are served for the entire table.",
-    "menusLink": "View our menus",
+    "menusLink": "Explore à la carte and tasting menus",
     "childrenTitle": "Children",
     "childrenConduct": "Children are welcome provided their guardians ensure appropriate behaviour.",
     "childrenStroller": "If you are bringing a pushchair, please mention it when booking so that we can assign a suitable table.",
@@ -520,7 +524,7 @@
     "word2": "and memory",
     "sub": "Contemporary signature cuisine rooted in seasonal produce and the landscape of Empordà.",
     "btnPrimary": "Reserve",
-      "btnSecondary": "View menus",
+      "btnSecondary": "Explore à la carte and tasting menus",
       "awardLine": "★★ Michelin · Corçà · Empordà",
       "michelinCaption": "2 · MICHELIN GUIDE",
       "scroll": "Scroll"

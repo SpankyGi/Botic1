@@ -13,7 +13,7 @@
       "home": { "label": "Inici", "desc": "La portada de Bo.TiC." },
       "restaurant": { "label": "Restaurant", "desc": "L'espai. La cuina. El territori." },
       "gastronomia": { "label": "Gastronomia", "desc": "Producte, tècnica i memòria." },
-      "menus": { "label": "Menús", "desc": "L'experiència completa a taula." },
+      "menus": { "label": "Carta i menús", "desc": "L'experiència completa a taula." },
       "experiencia": { "label": "Experiència", "desc": "Albert i Cristina. El projecte." },
       "reserves": { "label": "Reserva i horaris", "desc": "Reserveu la vostra taula i consulteu els horaris." },
       "horaris": { "label": "Horaris", "desc": "Consulta la nostra disponibilitat." }
@@ -30,7 +30,7 @@
     "exploreTitle": "Explora",
     "restaurant": "Restaurant",
     "gastronomia": "Gastronomia",
-    "menus": "Menús",
+    "menus": "Carta i menús",
     "experiencia": "Experiència",
     "gallery": "Galeria",
     "team": "Equip",
@@ -91,8 +91,8 @@
       "description": "La cuina de Bo.TiC treballa amb producte local de l'Empordà, tècnica depurada i memòria gastronòmica. Restaurant Michelin a Corçà, Girona."
     },
     "menus": {
-      "title": "Menús degustació a Corçà, Empordà · Bo.TiC",
-      "description": "Exploreu els menús Degustació, del Xef i Essència de Bo.TiC, restaurant de dues estrelles Michelin a Corçà, al Baix Empordà."
+      "title": "Carta i menús degustació a Corçà, Empordà · Bo.TiC",
+      "description": "Descobriu la cuina d’autor del Bo·TiC a Corçà amb els menús Degustació, del Xef i Essència, o trieu els plats de la carta segons el vostre gust i la temporada."
     },
     "experiencia": {
       "title": "L'Experiència · Bo.TiC · Menú Degustació Empordà",
@@ -135,7 +135,7 @@
     "seasonAria": "Selecció de plats de temporada",
     "seasonEyebrow": "Cuina de temporada",
     "seasonHeading": "El moment del producte",
-    "seasonLink": "Descobrir els menús",
+    "seasonLink": "Veure la carta i els menús",
     "seasonControlsAria": "Índex de creacions de temporada",
     "seasonItems": [
       "Amanida de tomata", "El llaminer", "Tunyina", "Mero", "Tendons de vedella",
@@ -231,7 +231,7 @@
     "finalEyebrow": "Reserva",
     "finalHeading": "Una taula, un ritme, una experiència completa",
     "finalBody": "Us recomanem reservar amb antelació.",
-    "finalBtnMenus": "Veure menús"
+    "finalBtnMenus": "Veure la carta i els menús"
   },
   "gastronomia": {
     "heroImgAlt": "Plat del menú degustació de Bo.TiC",
@@ -270,15 +270,19 @@
     "ctaSecondary": "L'experiència"
   },
   "menus": {
-    "accordionIntro": "Trieu el vostre menú. Obriu-lo per descobrir els plats.",
+    "approx": "aprox.",
+    "viewCarta": "Veure la carta",
+    "closeCarta": "Tancar la carta",
+    "cartaQuestion": "Quin és el preu orientatiu de la carta?",
+    "accordionIntro": "Obriu la carta o un menú per descobrir els plats.",
     "viewMenu": "Veure menú",
     "closeMenu": "Tancar menú",
-    "otherMenus": "Veure els altres menús",
-    "heroAria": "Menús de Bo.TiC",
-    "heroLabel": "MENÚS BO·TIC",
-    "heroTitle": "Tres maneres de viure Bo·TiC.",
-    "heroSub": "Busqueu un menú degustació a Girona? A Corçà, Bo.TiC us proposa tres recorreguts per descobrir la nostra cuina d’autor a l’Empordà, guiats pel producte i la temporada.",
-    "selectorAria": "Seleccioneu un menú",
+    "otherMenus": "Veure les altres propostes",
+    "heroAria": "Carta i menús · Bo·TiC",
+    "heroLabel": "CARTA I MENÚS BO·TIC",
+    "heroTitle": "La nostra proposta gastronòmica.",
+    "heroSub": "Descobriu la cuina d’autor del Bo·TiC a Corçà amb els menús Degustació, del Xef i Essència, o trieu els plats de la carta segons el vostre gust i la temporada.",
+    "selectorAria": "Carta i menús",
     "degustacioTitle": "Menú Degustació",
     "degustacioPosition": "El recorregut complet",
     "chefTitle": "Menú del Xef",
@@ -427,10 +431,10 @@
     "restaurantHours": "Obrim de 12.45 a 16.45 h i de 19.45 a 23.45 h.",
     "restaurantParking": "Sí, hi ha una zona d’aparcament a menys de dos minuts a peu del restaurant. No és un aparcament privat de Bo.TiC.",
     "restaurantParkingLink": "Veure aparcaments",
-    "menusTitle": "Menús",
+    "menusTitle": "Carta i menús",
     "menusAllergies": "Comuniqueu-nos qualsevol al·lèrgia o intolerància abans de fer la reserva perquè puguem valorar les adaptacions possibles. No podem garantir l’absència total de traces d’al·lèrgens o de contaminació creuada. En cas d’al·lèrgies greus o intoleràncies que requereixin evitar fins i tot petites traces, contacteu directament amb el restaurant abans de reservar per valorar si us podem oferir una proposta adequada.",
     "menusFullTable": "Els menús se serveixen per taules completes.",
-    "menusLink": "Veure els nostres menús",
+    "menusLink": "Veure la carta i els menús",
     "childrenTitle": "Nens",
     "childrenConduct": "Es permet l'entrada de nens si els seus tutors n'asseguren una bona conducta.",
     "childrenStroller": "Si porteu un cotxet, indiqueu-ho en reservar perquè us puguem assignar una taula adequada.",
@@ -520,7 +524,7 @@
     "word2": "i memòria",
     "sub": "Cuina d’autor contemporània, arrelada al producte de temporada i al paisatge de l’Empordà.",
     "btnPrimary": "Reservar",
-      "btnSecondary": "Veure menús",
+      "btnSecondary": "Veure la carta i els menús",
       "awardLine": "★★ Michelin · Corçà · Empordà",
       "michelinCaption": "2 · GUIA MICHELIN",
       "scroll": "Desplaça't"

@@ -68,7 +68,7 @@ function recordMatches(result, payload) {
     const record = result.snapshot?.data?.[payload.table]?.find(row => row.id === payload.id)
     return record && Object.entries(payload.values).every(([key, value]) => {
       const saved = record[key]
-      if (key === 'actiu') return (saved === true || saved === 'CERT') === (value === 'CERT')
+      if (key === 'actiu' || key === 'mostrar_preu') return (saved === true || saved === 'CERT') === (value === 'CERT')
       return String(saved ?? '') === String(value ?? '')
     })
 }

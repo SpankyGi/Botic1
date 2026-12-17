@@ -9,6 +9,8 @@ const TIMEOUT_MS = 4000
 let configPromise = null
 
 export function loadConfig() {
+  // Unconfigured previews must never submit admin edits to the live spreadsheet.
+  if (typeof window === 'undefined' || !['bo-tic.com','www.bo-tic.com'].includes(window.location.hostname)) return Promise.resolve(null)
   if (configPromise) return configPromise
 
   configPromise = (async () => {

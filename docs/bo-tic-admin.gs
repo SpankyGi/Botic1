@@ -3,7 +3,11 @@
  * Use a unique password (at least 9 characters). Never commit it.
  * No setup function resets or seeds existing menu sheets.
  */
+var CARTA_NAMES = ['ordre','actiu','nom_ca','nom_es','nom_fr','nom_en'];
 var ADMIN_FIELDS = {
+  carta: CARTA_NAMES.concat(['preu','mostrar_preu','subtitol_ca','subtitol_es','subtitol_fr','subtitol_en','nota_ca','nota_es','nota_fr','nota_en']),
+  categories_carta: CARTA_NAMES,
+  plats_carta: CARTA_NAMES.concat(['categoria','allergens','descripcio_ca','descripcio_es','descripcio_fr','descripcio_en']),
   menus: ['ordre','preu','actiu','nom_ca','nom_es','nom_fr','nom_en'],
   seccions: ['ordre','actiu','nom_ca','nom_es','nom_fr','nom_en'],
   grups: ['ordre','actiu','nom_ca','nom_es','nom_fr','nom_en'],
@@ -91,13 +95,19 @@ function adminHandle_(body, ss) {
     var table = String(body.table || '');
     if (!Object.prototype.hasOwnProperty.call(ADMIN_FIELDS, table)) throw new Error('Taula no vàlida.');
     var row = snapshot.data[table].find(function(r) { return r.id === body.id; });
+    // A stable client UUID and the existing receipt protocol make creation retryable.
+    var creating = body.recordRevision === 'new';
+    if (creating && (['categories_carta','plats_carta'].indexOf(table) < 0 ||
+        !body.requestId || typeof body.id !== 'string' || !/^[a-f0-9-]{36}$/.test(body.id))) throw new Error('Alta no vàlida.');
+    var insert = creating && !row;
+    if (insert) row = { id: body.id, _revision: 'new' };
     if (!row) throw new Error('Registre no trobat.');
     var values = body.values;
     if (!values || typeof values !== 'object' || Array.isArray(values)) throw new Error('Dades no vàlides.');
     Object.keys(values).forEach(function(field) {
       if (ADMIN_FIELDS[table].indexOf(field) < 0) throw new Error('Camp no editable.');
       var v = values[field];
-      if (field === 'actiu') {
+      if (field === 'actiu' || field === 'mostrar_preu') {
         if (v !== 'CERT' && v !== 'FALS') throw new Error('Activació no vàlida.');
       } else if (['ordre','preu','suplement'].indexOf(field) >= 0) {
         if (!(field === 'suplement' && v === '') && (typeof v !== 'number' || !isFinite(v) || (field === 'suplement' ? v < 0 : v <= 0))) throw new Error('Número no vàlid.');
@@ -107,6 +117,12 @@ function adminHandle_(body, ss) {
       if (['inici','fi'].indexOf(field) >= 0 && v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error('Data no vàlida.');
     });
     var next = Object.assign({}, row, values);
+    if (table === 'carta' || table === 'categories_carta' || table === 'plats_carta') {
+      if (!String(next.nom_ca || '').trim() || !Number.isInteger(next.ordre) || next.actiu == null)
+        throw new Error('Indica el nom en català, la visibilitat i un ordre enter.');
+      if (table === 'plats_carta' && !snapshot.data.categories_carta.some(function(c) { return c.id === next.categoria; }))
+        throw new Error('Categoria desconeguda.');
+    }
     if (table === 'avisos' && next.inici && next.fi && next.fi < next.inici) throw new Error('La data final és anterior a la inicial.');
     if (table === 'avisos' && next.actiu === 'CERT' && !String(next.nom_ca || '').trim()) throw new Error('Escriu el text de l’avís.');
     var receiptKey, receipt, fingerprint;
@@ -140,6 +156,11 @@ function adminHandle_(body, ss) {
     var sheet = ss.getSheetByName(table);
     var grid = sheet.getDataRange().getValues(), headers = grid[0];
     var index = grid.findIndex(function(r, i) { return i > 0 && r[0] === body.id; });
+    if (insert) {
+      if (index !== -1 || headers[0] !== 'id') throw new Error('Alta en conflicte.');
+      index = grid.length;
+      grid.push(headers.map(function(_, i) { return i === 0 ? body.id : ''; }));
+    }
     if (index < 1) throw new Error('Registre no trobat.');
     var range = sheet.getRange(index + 1, 1, 1, headers.length);
     var formulas = range.getFormulas()[0];
@@ -168,7 +189,28 @@ function adminHandle_(body, ss) {
 }
 function adminValuesMatch_(row, values) {
   return !!row && Object.keys(values).every(function(k) {
-    if (k === 'actiu') return (row[k] === true || row[k] === 'CERT') === (values[k] === true || values[k] === 'CERT');
+    if (k === 'actiu' || k === 'mostrar_preu') return (row[k] === true || row[k] === 'CERT') === (values[k] === true || values[k] === 'CERT');
     return String(row[k] == null ? '' : row[k]) === String(values[k] == null ? '' : values[k]);
   });
+}
+
+// Return only published dishes and explicitly allowed fields.
+function publicCarta_(ss) {
+  function visible(r) { return r.actiu === true || r.actiu === 'CERT'; }
+  function project(row, fields) {
+    var out = {id: row.id};
+    fields.forEach(function(k) { out[k] = row[k]; });
+    return out;
+  }
+  var menu = adminRows_(ss, 'carta').find(function(r) { return r.id === 'carta' && visible(r); });
+  if (!menu) return null;
+  var categories = adminRows_(ss, 'categories_carta').filter(visible).map(function(c) {
+    return project(c, CARTA_NAMES);
+  });
+  var dishes = adminRows_(ss, 'plats_carta').filter(function(d) {
+    return visible(d) && categories.some(function(c) { return c.id === d.categoria; });
+  }).map(function(d) { return project(d, ADMIN_FIELDS.plats_carta); });
+  var config = project(menu, ADMIN_FIELDS.carta);
+  if (config.mostrar_preu !== true && config.mostrar_preu !== 'CERT') delete config.preu;
+  return {carta: [config], categories_carta: categories, plats_carta: dishes};
 }
