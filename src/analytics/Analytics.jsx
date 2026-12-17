@@ -10,7 +10,8 @@ export default function Analytics() {
     const onClick = (event) => {
       if (event.button > 1) return
       const link = event.target.closest?.('a[href]')
-      if (!link) return
+      // The click that opened the booking dialog already counted this intent.
+      if (!link || link.closest('.restoo-booking')) return
       const action = classifyLink(link.href, window.location.origin)
       if (!action) return
       const { event: name, ...params } = action
