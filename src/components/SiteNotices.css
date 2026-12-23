@@ -19,3 +19,30 @@
 .site-notice-confirm { min-height: 44px; margin-top: 16px; padding: 12px 36px; border: 1px solid #831a35; background: #831a35; color: #fff; cursor: pointer; font: inherit; }
 .site-notice-dialog button:focus-visible { outline: 2px solid #831a35; outline-offset: 4px; }
 @media (max-width: 480px) { .site-notice-dialog { padding: 48px 24px 28px; } }
+
+.site-notice-dialog.with-poster {
+  width: min(680px, calc(100vw - 24px), calc((100dvh - 76px) * 889 / 1280));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  background: #191411;
+  color: #fffaf0;
+}
+.with-poster .site-notice-toolbar { position: sticky; top: 0; height: 0; z-index: 1; }
+.with-poster .site-notice-close {
+  top: 0;
+  right: 0;
+  color: inherit;
+  background: #191411;
+}
+.notice-poster { display: block; color: inherit; cursor: zoom-in; }
+.notice-poster img { display: block; width: 100%; height: auto; }
+.notice-poster span { display: block; line-height: 48px; font-size: 15px; }
+.with-poster .site-notice-content { padding: 12px 48px; background: #831a35; }
+.with-poster .site-notice-content p:last-child { margin-bottom: 0; }
+.with-poster .notice-poster:focus-visible,
+.site-notice-dialog.with-poster .site-notice-close:focus-visible { outline: 2px solid white; outline-offset: -4px; box-shadow: none; }
+@media (max-height: 550px) {
+  .site-notice-dialog.with-poster { width: min(400px, calc(100vw - 24px)); }
+}
