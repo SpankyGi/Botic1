@@ -107,7 +107,7 @@ export function normalizeMenus(data, lang) {
   const local = (r, key) => r[`${key}_${lang}`] || r[`${key}_ca`] || ''
   const ordered = rows => rows.filter(r => _ok(r.actiu)).sort((a,b) => a.ordre - b.ordre)
   const categories = ordered(source.categories_carta).map(c => ({
-    id: c.id, title: local(c, 'nom'),
+    id: c.id, title: (c.amagar_titol === true || c.amagar_titol === 'CERT') ? '' : local(c, 'nom'),
     items: ordered(source.plats_carta.filter(p => p.categoria === c.id)).map(p => ({
       id: p.id, name: local(p, 'nom'), description: local(p, 'descripcio'),
     })),

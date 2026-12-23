@@ -34,6 +34,15 @@ assert.equal(f.call(dish).ok,true)
 assert.equal(f.feed().carta.plats_carta.length,22)
 assert.equal(f.call(save('plats_carta',id,{preu:20})).ok,false)
 assert.equal(f.call(save('plats_carta',id,{categoria:'missing'})).ok,false)
+assert.equal(f.call(save('categories_carta',cat,{amagar_titol:'sí'})).ok,false)
+for (const flag of ['CERT','FALS']) {
+  assert.equal(f.call(save('categories_carta',cat,{amagar_titol:flag})).ok,true)
+  const data = f.feed().carta
+  const category = data.categories_carta.find(c => c.id===cat)
+  assert.equal(category.amagar_titol,flag)
+  assert.equal(category.nom_ca,common.nom_ca)
+  assert.equal(data.plats_carta.length,22)
+}
 assert.equal(f.call(save('categories_carta',cat,{actiu:'FALS'})).ok,true)
 assert.equal(f.feed().carta.plats_carta.length,21)
 assert.equal(f.call(save('plats_carta',id,{categoria:'entrants'})).ok,true)

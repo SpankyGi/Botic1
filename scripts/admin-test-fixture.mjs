@@ -16,6 +16,7 @@ const tables={
 const seed=JSON.parse(await readFile('src/data/carta.json','utf8'))
 for (const [table,rows] of Object.entries(seed)) {
   const keys=Object.keys(rows[0])
+  if(table==='categories_carta' && !keys.includes('amagar_titol')) keys.push('amagar_titol')
   tables[table]=[keys,...rows.map(row=>keys.map(k=>row[k]))]
 }
 if(preview) {

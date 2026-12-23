@@ -16,17 +16,20 @@ function EditRecord({ categories, record, draft, onDraftChange, table, onSave, b
     e.preventDefault()
     const keys = ['ordre', 'actiu', ...Object.keys(languages).map(l => `nom_${l}`)]
     if (config || table === 'menus') keys.push('preu')
+    if (table === 'categories_carta') keys.push('amagar_titol')
     if (config) keys.push('mostrar_preu', ...Object.keys(languages).flatMap(l => [`subtitol_${l}`, `nota_${l}`]))
     if (dish) keys.push('categoria','allergens', ...Object.keys(languages).map(l => `descripcio_${l}`))
     if (table === 'plats') keys.push(...Object.keys(languages).map(l => `descripcio_${l}`), 'allergens', 'suplement')
     if (table === 'avisos') keys.push('inici', 'fi')
-    onSave(table, record.id, Object.fromEntries(keys.map(k => [k, ['actiu','mostrar_preu'].includes(k) ? (isActive(draft[k]) ? 'CERT' : 'FALS') : ['ordre', 'preu', 'suplement'].includes(k) ? (k === 'suplement' && !draft[k] ? '' : Number(draft[k])) : String(draft[k] ?? '')])))
+    onSave(table, record.id, Object.fromEntries(keys.map(k => [k, ['actiu','mostrar_preu','amagar_titol'].includes(k) ? (isActive(draft[k]) ? 'CERT' : 'FALS') : ['ordre', 'preu', 'suplement'].includes(k) ? (k === 'suplement' && !draft[k] ? '' : Number(draft[k])) : String(draft[k] ?? '')])))
   }
   return <form className="admin-editor" onSubmit={save}>
     <fieldset disabled={busy} style={{border:0,padding:0,margin:0,minWidth:0}}>
     <h2>{record._revision === 'new' ? (dish ? 'Nou plat' : 'Nova categoria') : record.nom_ca || 'Editar contingut'}</h2>
+    {table === 'categories_carta' && <p>Per mostrar els plats sense el títol, marca «Visible a la web» i «Amagar el títol». S’aplica a tots els idiomes i a la imatge de la carta.</p>}
     <div className="admin-options">
       <label className="admin-check"><input type="checkbox" checked={isActive(draft.actiu)} onChange={e => change('actiu', e.target.checked ? 'CERT' : 'FALS')} /> Visible a la web</label>
+      {table === 'categories_carta' && <label className="admin-check"><input type="checkbox" checked={isActive(draft.amagar_titol)} onChange={e => change('amagar_titol', e.target.checked ? 'CERT' : 'FALS')} /> Amagar el títol</label>}
       <label>Ordre<input type="number" min="1" required value={draft.ordre} onChange={e => change('ordre', e.target.value)} /></label>
       {dish && <label>Categoria<select value={draft.categoria} onChange={e => change('categoria',e.target.value)}>
         {categories.map(c => <option key={c.id} value={c.id}>{c.nom_ca}{!isActive(c.actiu) && ' · Oculta'}</option>)}

@@ -1,5 +1,6 @@
 const ordered = rows => [...rows].sort((a,b) => a.ordre - b.ordre)
-const visible = row => row.actiu === true || row.actiu === 'CERT'
+const enabled = value => value === true || value === 'CERT'
+const visible = row => enabled(row.actiu)
 const nextOrder = rows => Math.max(0, ...rows.map(r => Number(r.ordre))) + 1
 
 export default function AdminCarta({ data, choose }) {
@@ -20,7 +21,7 @@ export default function AdminCarta({ data, choose }) {
       const dishes = ordered(data.plats_carta.filter(p => p.categoria === category.id))
       return <section className="admin-section" key={category.id}>
         <div className="admin-heading">
-          <h2>{category.nom_ca} ({dishes.length}){!visible(category) && ' · Oculta'}</h2>
+          <h2>{category.nom_ca} ({dishes.length}){!visible(category) ? ' · Oculta' : enabled(category.amagar_titol) ? ' · Títol amagat' : ''}</h2>
           <button className="secondary" onClick={() => choose('categories_carta', category)}>Editar categoria</button>
           <button onClick={() => create('plats_carta', { categoria: category.id, ordre: nextOrder(dishes) })}>+ Afegir plat</button>
         </div>

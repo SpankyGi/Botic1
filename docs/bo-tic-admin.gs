@@ -6,7 +6,7 @@
 var CARTA_NAMES = ['ordre','actiu','nom_ca','nom_es','nom_fr','nom_en'];
 var ADMIN_FIELDS = {
   carta: CARTA_NAMES.concat(['preu','mostrar_preu','subtitol_ca','subtitol_es','subtitol_fr','subtitol_en','nota_ca','nota_es','nota_fr','nota_en']),
-  categories_carta: CARTA_NAMES,
+  categories_carta: CARTA_NAMES.concat(['amagar_titol']),
   plats_carta: CARTA_NAMES.concat(['categoria','allergens','descripcio_ca','descripcio_es','descripcio_fr','descripcio_en']),
   menus: ['ordre','preu','actiu','nom_ca','nom_es','nom_fr','nom_en'],
   seccions: ['ordre','actiu','nom_ca','nom_es','nom_fr','nom_en'],
@@ -107,7 +107,7 @@ function adminHandle_(body, ss) {
     Object.keys(values).forEach(function(field) {
       if (ADMIN_FIELDS[table].indexOf(field) < 0) throw new Error('Camp no editable.');
       var v = values[field];
-      if (field === 'actiu' || field === 'mostrar_preu') {
+      if (field === 'actiu' || field === 'mostrar_preu' || field === 'amagar_titol') {
         if (v !== 'CERT' && v !== 'FALS') throw new Error('Activació no vàlida.');
       } else if (['ordre','preu','suplement'].indexOf(field) >= 0) {
         if (!(field === 'suplement' && v === '') && (typeof v !== 'number' || !isFinite(v) || (field === 'suplement' ? v < 0 : v <= 0))) throw new Error('Número no vàlid.');
@@ -189,7 +189,7 @@ function adminHandle_(body, ss) {
 }
 function adminValuesMatch_(row, values) {
   return !!row && Object.keys(values).every(function(k) {
-    if (k === 'actiu' || k === 'mostrar_preu') return (row[k] === true || row[k] === 'CERT') === (values[k] === true || values[k] === 'CERT');
+    if (k === 'actiu' || k === 'mostrar_preu' || k === 'amagar_titol') return (row[k] === true || row[k] === 'CERT') === (values[k] === true || values[k] === 'CERT');
     return String(row[k] == null ? '' : row[k]) === String(values[k] == null ? '' : values[k]);
   });
 }
@@ -205,7 +205,7 @@ function publicCarta_(ss) {
   var menu = adminRows_(ss, 'carta').find(function(r) { return r.id === 'carta' && visible(r); });
   if (!menu) return null;
   var categories = adminRows_(ss, 'categories_carta').filter(visible).map(function(c) {
-    return project(c, CARTA_NAMES);
+    return project(c, ADMIN_FIELDS.categories_carta);
   });
   var dishes = adminRows_(ss, 'plats_carta').filter(function(d) {
     return visible(d) && categories.some(function(c) { return c.id === d.categoria; });
