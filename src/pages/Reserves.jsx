@@ -1,3 +1,5 @@
+import BookingPrices from '../components/BookingPrices'
+import BookingLink, { GroupNotice } from '../components/BookingLink'
 import BrandDot from '../components/BrandDot'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
@@ -93,10 +95,12 @@ export default function Reserves() {
           <span className="booking-kicker">Bo.TiC · Corçà · Empordà</span>
           <h1>{t('reserves.heroHeading')}</h1>
           <p>{t('reserves.heroIntro')}</p>
-          <a className="booking-primary-cta" href="#reserva">{t('common.bookTable')}</a>
+          <BookingLink className="booking-primary-cta">{t('common.bookTable')}</BookingLink>
+          <GroupNotice />
         </div>
       </section>
 
+      <BookingPrices />
       <PracticalInfo practicalRef={practicalRef} routes={routes} t={t} />
       <OpeningHours scheduleRef={scheduleRef} t={t} />
 

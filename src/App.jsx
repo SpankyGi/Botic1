@@ -1,3 +1,4 @@
+import BookingPrices from './components/BookingPrices'
 import LegacyContent from './pages/LegacyContent'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
@@ -25,8 +26,11 @@ import Analytics from './analytics/Analytics'
 import SiteNotices from './components/SiteNotices'
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (hash === '#preus') document.getElementById('preus')?.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
   return null
 }
 
@@ -95,13 +99,15 @@ function AppContent() {
 }
 
 export default function App() {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const currentLang = pathname.split('/').filter(Boolean)[0]
   const lang = LANGS.includes(currentLang) ? currentLang : DEFAULT_LANG
 
   return (
     <LangProvider lang={lang}>
-      <AppContent />
+      {import.meta.env.DEV && new URLSearchParams(search).get('prova') === 'experiencies'
+        ? <BookingPrices preview />
+        : <AppContent />}
     </LangProvider>
   )
 }

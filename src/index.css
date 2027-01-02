@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -9926,4 +9926,71 @@ svg.botic-item-dot.is-muted { opacity:.3; }
  .exp-pace-hours { gap: 0; padding: 24px 0; }
  .exp-pace-hours dd { font-size: 20px; }
  .exp-pace-hours dt { letter-spacing: .15em; }
+}
+
+/* Accessos directes a MyRestoo */
+a .sr-only { position:absolute!important; width:1px!important; height:1px!important; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+a.group-mail { display:block; width:fit-content; max-width:225px; font:400 13px/1.5 'Plus Jakarta Sans',sans-serif; letter-spacing:0; text-transform:none; color:inherit; pointer-events:auto; text-align:left; }
+a.group-mail strong, a.group-mail .group-address { display:block; }
+a.group-mail strong { font-weight:650; }
+a.group-mail span:last-child { text-decoration:underline; text-underline-offset:3px; }
+.booking-hero-inner a.group-mail, .footer-column a.group-mail, .nav-fs-footer-col a.group-mail { margin-top:16px; }
+.booking-hero-inner a.group-mail { color:#fffaf4; }
+.closing-cta__actions { min-width:0; }
+.booking-prices { scroll-margin-top: 85px; }
+.booking-price-link { text-decoration:underline; text-underline-offset:3px; }
+.float-ctas .booking-help {
+  pointer-events:auto;
+  position:absolute; bottom:105px; right:0; width:max-content; max-width:205px;
+  color:#4e1920; background:#fff9ef; padding:10px 15px; border-radius:4px;
+  box-shadow:0 3px 20px #21110c26; font-size:12px;
+}
+.float-ctas .booking-price-link { display:inline-block; padding:6px 0 2px; font-size:12px; font-weight:600; }
+.float-ctas.is-hidden .booking-help { pointer-events:none; }
+.float-ctas .cta-circle.small { top:auto; bottom:52px; }
+.float-ctas.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
+.float-ctas.is-hidden a.group-mail { pointer-events:none; }
+@media(max-width:760px) {
+  .float-ctas {
+    width:calc(100% - 20px); max-width:420px; height:auto; bottom:max(10px,env(safe-area-inset-bottom)); right:10px;
+    display:flex; flex-direction:row; align-items:center; gap:7px; padding:7px;
+    background:#fff9ef; border-radius:5px; box-shadow:0 4px 24px #25120833;
+  }
+  .float-ctas .booking-help { order:-1; flex:1; min-width:0; position:static; padding:0 0 0 5px; box-shadow:none; max-width:none; }
+  .float-ctas a.group-mail { font-size:11px; line-height:1.35; }
+  .float-ctas .booking-price-link { padding:4px 0; line-height:16px; }
+  .float-ctas .cta-circle, .float-ctas .cta-circle.small { position:relative; inset:auto; width:auto; height:44px; padding:0 12px; font-size:10px; border-radius:3px; flex:none; }
+  .float-ctas .cta-circle.small { color:#8d1b32; border:1px solid #cba9a4; background:transparent; padding:0 8px; }
+  .float-ctas .cta-circle.small:before { display:none; }
+  .hero-slider-controls { bottom:90px; }
+  .hero--cinema .hero-content-wrap { padding-bottom:146px; }
+}
+@media(max-width:360px) {
+  .float-ctas .cta-circle, .float-ctas .cta-circle.small { font-size:9px; padding:0 6px; }
+}
+@media(max-width:768px) {
+  .hero--cinema .hero-content-wrap { height:auto; min-height:92svh; padding-top:128px; padding-bottom:160px; }
+  .hero--cinema .hero-brand-motion { top:26%; width:min(55vw,24svh); }
+  .hero--cinema.hero--light .hero-gallery-shade { background:linear-gradient(0deg,#faf7f1f5, #faf7f1cf 36%,transparent 80%); }
+  .hero--cinema.hero--dark .hero-gallery-shade { background:linear-gradient(0deg,#100b09eb,#100b0999 36%,transparent 80%); }
+}
+@media(max-width:768px) and (max-height:830px) {
+  .hero--cinema .hero-brand-motion { display:none; }
+}
+@media(max-width:360px) {
+  .hero-slider-controls { left:12px; max-width:calc(100% - 24px); }
+  .hero-slider-controls .hero-slider-dot { min-width:17px; width:17px; }
+}
+@media (max-width: 460px) {
+  .booking-section-heading h2 {
+    font-size: clamp(29px, 9.5vw, 43px);
+    overflow-wrap: anywhere;
+    line-height: 1.08;
+  }
+  .nav-fs-footer-col--center { gap: 6px; justify-content:space-between; width:100%; }
+  .nav-fs-footer-col--center .nav-fs-sep { display:none; }
+  .nav-fs-footer-col--center .nav-fs-langs { gap:0; }
+  .nav-fs-langs .nav-fs-lang-btn { min-width:0; width:clamp(36px,11.5vw,44px); display:grid; place-items:center; }
+  .nav-fs-footer-col--right { gap:12px; }
+  .nav-fs-footer-col--right a.group-mail { margin-top:0; font-size:12px; }
 }

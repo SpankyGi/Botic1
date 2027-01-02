@@ -7,7 +7,8 @@
     "review": "node scripts/admin-test-server.mjs",
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:release": "node scripts/check-analytics.mjs && node scripts/check-seo.mjs && node scripts/check-launch-audit.mjs && node scripts/check-migration.mjs && node scripts/check-performance.mjs && node scripts/check-reservations.mjs"
   },
   "dependencies": {
     "i18next": "27.2.17",

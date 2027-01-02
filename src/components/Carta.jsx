@@ -1,3 +1,4 @@
+import BookingLink from '../components/BookingLink'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -31,6 +32,6 @@ export default function Carta({ menu, includeSchema = false }) {
         </ul>
       </section>
     })}
-    <Link className="mnu-accordion-return" to={routes.reserves}>{t('common.bookTable')} ↗</Link>
+    <BookingLink className="mnu-accordion-return">{t('common.bookTable')} ↗</BookingLink>
   </div>
 }

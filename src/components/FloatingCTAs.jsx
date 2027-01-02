@@ -1,3 +1,4 @@
+import BookingLink, { GroupNotice, PriceLink } from '../components/BookingLink'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useLang } from '../i18n/LangContext'
@@ -31,9 +32,10 @@ export default function FloatingCTAs() {
       <a href={`https://bo-tic.myrestoo.net/${lang}/tienda`} className="cta-circle small hover-trigger">
         <span>{t('floating.gift')}</span>
       </a>
-      <a href={`https://bo-tic.myrestoo.net/${lang}/reservar`} className="cta-circle hover-trigger">
+      <BookingLink className="cta-circle hover-trigger">
         <span>{t('floating.book')}</span>
-      </a>
+      </BookingLink>
+      <div className="booking-help"><GroupNotice compact /><PriceLink /></div>
     </div>
   )
 }

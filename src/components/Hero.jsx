@@ -1,3 +1,4 @@
+import BookingLink from '../components/BookingLink'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -175,7 +176,7 @@ export default function Hero() {
           </h1>
           <p className="hero-sub">{t('hero.sub')}</p>
           <div className="hero-ctas">
-            <Link to={routes.reserves} className="hero-btn-primary">{t('hero.btnPrimary')}</Link>
+            <BookingLink className="hero-btn-primary">{t('hero.btnPrimary')}</BookingLink>
             <Link to={routes.menus} className="hero-btn-secondary">{t('hero.btnSecondary')}</Link>
           </div>
         </div>

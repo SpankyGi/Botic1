@@ -1,3 +1,4 @@
+import BookingLink, { GroupNotice } from '../components/BookingLink'
 import legacyContent from '../data/legacyContent.json'
 import BrandDot from './BrandDot'
 import { useState, useEffect, useRef, useCallback } from 'react'
@@ -280,14 +281,14 @@ export default function Nav() {
               </div>
             </div>
             <div className="nav-fs-footer-col nav-fs-footer-col--right">
-              <Link
-                to={routes.reserves}
+              <BookingLink
                 onClick={handleClose}
                 className="nav-fs-reserva"
                 tabIndex={menuOpen ? 0 : -1}
               >
                 {t('nav.book')}
-              </Link>
+              </BookingLink>
+              <GroupNotice compact tabIndex={menuOpen ? 0 : -1} />
             </div>
           </div>
         </footer>

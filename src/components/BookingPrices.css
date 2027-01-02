@@ -1,0 +1,29 @@
+.booking-prices { background:#f7f2e9; color:#342822; padding:48px max(6vw,22px); font:400 14px/1.5 "Plus Jakarta Sans",sans-serif; }
+.booking-prices header,.booking-prices .bp-grid { max-width:1350px; margin:auto; }
+.booking-prices header { display:flex; align-items:baseline; gap:8px 20px; flex-wrap:wrap; margin-bottom:22px; }
+.booking-prices h2 { font-size:clamp(23px,3vw,34px); font-weight:400; letter-spacing:-.04em; }
+.booking-prices .bp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:26px; }
+.booking-prices article { border-top:1px solid #cbb8a4; padding-top:16px; }
+.booking-prices h3 { font-weight:500; font-size:16px; }
+.booking-prices strong { display:block; font-size:27px; color:#941c36; font-weight:500; letter-spacing:-.04em; margin:4px 0; }
+.booking-prices small,.booking-prices p { color:#66554a; font-size:13px; letter-spacing:0; }
+.booking-prices h3 small { display:block; }
+@media(max-width:950px){.booking-prices .bp-grid { grid-template-columns:1fr 1fr; }}
+@media(max-width:600px){
+  .booking-prices { padding-block:28px; }
+  .booking-prices .bp-grid { grid-template-columns:1fr; gap:14px; }
+  .booking-prices:not(.price-demo) article { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:4px 8px; padding-top:10px; }
+  .booking-prices:not(.price-demo) article p { grid-column:1/-1; }
+  .booking-prices strong { font-size:21px; }
+}
+.booking-prices.price-demo { background:white; text-align:center; min-height:100svh; padding:0 16px 40px; }
+.price-demo .demo-banner { background:#554840; color:white; margin:0 -16px 26px; padding:12px; }
+.price-demo h1 { font-size:26px; font-weight:600; }
+.price-demo header { display:block; margin:6px auto 18px; }
+.price-demo h2 { font-size:16px; letter-spacing:0; }
+.price-demo .bp-grid { display:block; max-width:480px; }
+.price-demo article { padding:18px 0; border-color:#ae2742; }
+.price-demo h3 { font-size:21px; }
+.price-demo article button { background:#a51f3d; color:white; width:min(300px,100%); min-height:46px; border-radius:3px; font-size:13px; text-transform:uppercase; margin-top:10px; cursor:pointer; }
+.price-demo article button[aria-pressed=true] { background:#395442; }
+.price-demo a { display:inline-block; text-decoration:underline; padding:12px; }

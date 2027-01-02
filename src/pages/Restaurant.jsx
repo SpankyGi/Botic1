@@ -1,3 +1,4 @@
+import BookingLink from '../components/BookingLink'
 import { restaurantEntity } from '../components/RestaurantSchema'
 import BrandDot from '../components/BrandDot'
 import { Fragment, useEffect, useRef, useState } from 'react'
@@ -73,7 +74,7 @@ function RestaurantHero({ t, routes }) {
           </h1>
           <p className="rst-hero-sub">{t('restaurant.heroSub')}</p>
           <div className="rst-hero-ctas">
-            <Link to={routes.reserves} className="btn-gold">{t('restaurant.bookBtn')}</Link>
+            <BookingLink className="btn-gold">{t('restaurant.bookBtn')}</BookingLink>
             <a href="#team" className="rst-hero-secondary">{t('restaurant.heroCtaSecondary')}</a>
           </div>
         </div>
@@ -388,7 +389,7 @@ function ReserveSection({ t, routes }) {
           <p className="rst-reserve-block-body">{t('restaurant.reserveTaxiBody')}</p>
         </div>
 
-        <Link to={routes.reserves} className="btn-gold rst-reserve-btn">{t('restaurant.bookBtn')}</Link>
+        <BookingLink className="btn-gold rst-reserve-btn">{t('restaurant.bookBtn')}</BookingLink>
       </div>
     </section>
   )

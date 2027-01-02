@@ -1,3 +1,4 @@
+import BookingLink, { GroupNotice, PriceLink } from '../components/BookingLink'
 import legacyContent from '../data/legacyContent.json'
 import { useState } from 'react'
 import CareersDialog, { CAREERS_COPY } from './CareersDialog'
@@ -62,7 +63,9 @@ export default function Footer() {
             >
               {t('reserves.restaurantParkingLink')}
             </a>
-            <Link to={routes.reserves} className="footer-reserve-link">{t('footer.reserve')}</Link>
+            <BookingLink className="footer-reserve-link">{t('footer.reserve')}</BookingLink>
+            <PriceLink />
+            <GroupNotice />
           </section>
 
           <section className="footer-column footer-recognitions">

@@ -1,3 +1,4 @@
+import BookingLink from '../components/BookingLink'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useLang, useLangRoutes } from '../i18n/LangContext'
@@ -31,7 +32,7 @@ export default function LegacyContent({ pageKey }) {
         <div className="legacy-actions">
           <Link to={routes.restaurant}>{t('nav.items.restaurant.label')} →</Link>
           <Link to={routes.menus}>{copy.menu} →</Link>
-          <Link to={routes.reserves}>{copy.reserve} →</Link>
+          <BookingLink>{copy.reserve} →</BookingLink>
         </div>
       </>}
       {pageKey === 'videos' && <div className="legacy-grid">

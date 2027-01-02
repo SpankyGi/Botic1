@@ -4,6 +4,7 @@ export function classifyLink(href, origin) {
   if (url.protocol === 'tel:') return { event: 'phone_click' }
   if (url.protocol === 'mailto:') return { event: 'email_click' }
   if (!['http:', 'https:'].includes(url.protocol)) return null
+  if (url.origin === origin && url.hash === '#preus') return null
   if (url.hostname === 'bo-tic.myrestoo.net') {
     return { event: /\/(tienda|shop|store)(\/|$)/.test(url.pathname) ? 'gift_click' : 'reservation_click', destination: 'myrestoo' }
   }

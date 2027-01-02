@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict'
+import { LANGS, ROUTE_SLUGS } from '../src/i18n/routes.js'
 import { createTracking, classifyLink } from '../src/analytics/tracking.js'
+for (const lang of LANGS) {
+  const origin = 'https://bo-tic.com'
+  assert.equal(classifyLink(origin + '/' + lang + '/' + ROUTE_SLUGS[lang].reserves + '/#preus', origin), null)
+  assert.deepEqual(classifyLink('https://bo-tic.myrestoo.net/' + lang + '/reservar', origin),
+    { event: 'reservation_click', destination: 'myrestoo' })
+}
 function setup(options = {}) {
   const scripts = []
   const win = { location: { origin: 'https://bo-tic.com' } }
@@ -20,9 +27,14 @@ assert.equal(a.scripts.length, 1)
 assert.match(a.scripts[0].src, /gtm\.js/)
 assert.equal(a.win.dataLayer.filter(x => x.event === 'botic_page_view').length, 2)
 assert.equal(a.win.dataLayer.some(x => x[0] === 'config'), false, 'GTM must not also load direct GA4')
+const { event: bookingEvent, ...bookingData } = classifyLink('https://bo-tic.myrestoo.net/ca/reservar?pax=2&email=private', a.win.location.origin)
+a.tracking.event(bookingEvent, { ...bookingData, page_path: '/ca/' })
+assert.deepEqual(a.win.dataLayer.filter(x => x.event === 'botic_reservation_click'), [
+  {event:'botic_reservation_click', destination:'myrestoo', page_path:'/ca/'}
+])
 a.tracking.applyConsent({ analytics: false, marketing: false })
 const before = a.win.dataLayer.length
-a.tracking.page('/ca/reserves'); a.tracking.event('phone_click')
+a.tracking.page('/ca/reserves'); a.tracking.event('phone_click'); a.tracking.event(bookingEvent, bookingData)
 assert.equal(a.win.dataLayer.length, before, 'No measurement after withdrawal')
 const marketing = setup()
 marketing.tracking.applyConsent({ analytics: false, marketing: true })

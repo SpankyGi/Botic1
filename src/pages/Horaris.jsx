@@ -1,3 +1,4 @@
+import BookingLink from '../components/BookingLink'
 import BrandDot from '../components/BrandDot'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -85,9 +86,9 @@ export default function Horaris() {
                 <span key={i}>{line}{i === 0 && <br />}</span>
               ))}
             </p>
-            <Link to={routes.reserves} className="btn-cream hor-hero-cta">
+            <BookingLink className="btn-cream hor-hero-cta">
               {t('horaris.heroBtn')}
-            </Link>
+            </BookingLink>
           </div>
         </div>
       </section>
@@ -176,7 +177,7 @@ export default function Horaris() {
           <span className="label block hor-cta-eyebrow">{t('horaris.ctaEyebrow')}</span>
           <h2 className="hor-cta-title">{t('horaris.ctaHeading')}</h2>
           <p className="hor-cta-body">{t('horaris.ctaBody')}</p>
-          <Link to={routes.reserves} className="btn-gold">{t('horaris.ctaBtn')}</Link>
+          <BookingLink className="btn-gold">{t('horaris.ctaBtn')}</BookingLink>
         </div>
       </section>
     </>

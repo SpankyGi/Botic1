@@ -58,7 +58,14 @@ for (const lang of LANGS) {
       const restaurant = schemas.flatMap(s => s['@graph'] || []).find(s => s['@type'] === 'Restaurant')
       assert.equal(restaurant?.address.streetAddress, 'Av. Costa Brava, 6', `${path}: restaurant schema`)
     }
-    if (key === 'menus') assert.equal(schemas.find(s => s['@type'] === 'FAQPage')?.mainEntity.length, 9, `${path}: FAQ schema`)
+    if (key === 'menus') {
+      const questions = schemas.find(s => s['@type'] === 'FAQPage')?.mainEntity
+      const decode = s => s.replaceAll('&#x27;', "'").replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')
+      const visible = cls => [...html.matchAll(new RegExp('class="' + cls + '">([^<]+)<', 'g'))].map(m => decode(m[1]))
+      assert.equal(questions.length, 10, path + ': nine FAQs plus the current à la carte price')
+      assert.deepEqual(questions.map(q => q.name), visible('faq-q-text'), path + ': FAQ questions')
+      assert.deepEqual(questions.map(q => q.acceptedAnswer.text), visible('faq-answer-text'), path + ': FAQ answers')
+    }
     count++
   }
 }

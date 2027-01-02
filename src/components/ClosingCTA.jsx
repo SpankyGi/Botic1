@@ -1,3 +1,5 @@
+import BookingLink, { GroupNotice } from '../components/BookingLink'
+import { useLangRoutes } from '../i18n/LangContext'
 import { Link } from 'react-router-dom'
 import { useReveal } from '../hooks/useReveal'
 
@@ -17,6 +19,10 @@ export default function ClosingCTA({
 }) {
   const revealRef = useReveal(0.16)
 
+  const routes = useLangRoutes()
+  const action = (to, label, className) => to === routes.reserves || to === '#reserva'
+    ? <BookingLink className={className}>{label}</BookingLink>
+    : <Link to={to} className={className}>{label}</Link>
   return (
     <section className={`closing-cta closing-cta--${tone}`} aria-labelledby={id}>
       <div className="container-max closing-cta__inner reveal" ref={revealRef}>
@@ -26,10 +32,9 @@ export default function ClosingCTA({
           <h2 id={id}>{heading}</h2>
         </div>
         <div className="closing-cta__actions">
-          <Link to={primaryTo} className="closing-cta__primary">{primaryLabel}</Link>
-          {secondaryTo && secondaryLabel && (
-            <Link to={secondaryTo} className="closing-cta__secondary">{secondaryLabel}</Link>
-          )}
+          {action(primaryTo, primaryLabel, 'closing-cta__primary')}
+          {secondaryTo && secondaryLabel && action(secondaryTo, secondaryLabel, 'closing-cta__secondary')}
+          <GroupNotice />
         </div>
       </div>
     </section>
